@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "561437934800",
+    "project_id": "marketplaceapp-eb19b",
+    "storage_bucket": "marketplaceapp-eb19b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:561437934800:android:4e3cb308dab99de9dc8ad5",
+        "android_client_info": {
+          "package_name": "com.marketplace"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDSA3NPCW4Fgjq2uV7MRYpCkuS-xuyR5Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
