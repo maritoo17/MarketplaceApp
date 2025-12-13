@@ -12,7 +12,7 @@
         android:padding="16dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#FFFFFF">
+        android:background="@color/white">
 
         <!-- TÍTULO DE LA TIENDA -->
         <TextView
@@ -24,7 +24,7 @@
             android:textStyle="bold"
             android:gravity="center"
             android:padding="12dp"
-            android:textColor="#6A1B9A" />
+            android:textColor="@color/blue_700" />
 
         <!-- LISTA DE PRODUCTOS -->
         <androidx.recyclerview.widget.RecyclerView
@@ -38,11 +38,11 @@
         android:id="@+id/btnCart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@android:drawable/ic_menu_view"
+        android:src="@drawable/ic_cart"
         android:contentDescription="Carrito"
         android:layout_alignParentBottom="true"
         android:layout_alignParentEnd="true"
         android:layout_margin="16dp"
-        app:backgroundTint="@color/purple_500" />
+        app:backgroundTint="@color/blue_500" />
 
 </RelativeLayout>
