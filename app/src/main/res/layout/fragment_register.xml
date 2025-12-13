@@ -7,6 +7,16 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- LOGO -->
+    <ImageView
+        android:id="@+id/logo"
+        android:src="@drawable/img_1"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_marginBottom="32dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Logo PONSDELIVERY"/>
+
     <EditText
         android:id="@+id/email"
         android:hint="Email"
