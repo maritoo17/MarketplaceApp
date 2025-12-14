@@ -15,6 +15,7 @@ import com.marketplace.databinding.FragmentProductDetailBinding;
 public class ProductDetailFragment extends Fragment {
 
     private FragmentProductDetailBinding binding;
+    private int quantity = 1;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -32,20 +33,28 @@ public class ProductDetailFragment extends Fragment {
             price = args.getDouble("product_price", 0.0);
         }
 
-        // Mostrar datos
         binding.productTitle.setText(title);
         binding.productPrice.setText(price + " €");
+        binding.quantityText.setText(String.valueOf(quantity));
 
-        // Guardar valores finales
         String finalTitle = title;
         double finalPrice = price;
 
-        // 👉 CORRECTO: este es el botón REAL de tu XML
+        binding.btnIncrease.setOnClickListener(v -> {
+            quantity++;
+            binding.quantityText.setText(String.valueOf(quantity));
+        });
+
+        binding.btnDecrease.setOnClickListener(v -> {
+            if (quantity > 1) {
+                quantity--;
+                binding.quantityText.setText(String.valueOf(quantity));
+            }
+        });
+
         binding.btnAddToCart.setOnClickListener(v -> {
-
             Product p = new Product(finalTitle, finalPrice, "");
-            CartManager.add(p);
-
+            CartManager.add(p, quantity);
             Toast.makeText(getContext(), "Producto añadido al carrito", Toast.LENGTH_SHORT).show();
         });
 

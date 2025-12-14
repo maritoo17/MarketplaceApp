@@ -3,8 +3,10 @@ package com.marketplace.home;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.marketplace.cart.CartItem;
 import com.marketplace.cart.CartManager;
 import com.marketplace.data.Product;
 import com.marketplace.databinding.ItemProductBinding;
@@ -13,7 +15,7 @@ import java.util.List;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHolder> {
 
-    private List<Product> items;
+    private final List<?> items; // <-- CORREGIDO
     private final OnProductClickListener listener;
     private final boolean isCart;
     private final OnCartChangedListener cartListener;
@@ -26,7 +28,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         void onCartUpdated();
     }
 
-    public ProductAdapter(List<Product> items,
+    public ProductAdapter(List<?> items,
                           OnProductClickListener listener,
                           boolean isCart,
                           OnCartChangedListener cartListener) {
@@ -44,27 +46,44 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
             this.binding = binding;
         }
 
-        public void bind(Product p) {
-            binding.title.setText(p.title);
-            binding.price.setText(p.price + " €");
-
+        public void bind(Object obj) {
             if (!isCart) {
+                // -------------------
+                // MODO PRODUCTO (TIENDA)
+                // -------------------
+                Product p = (Product) obj;
+                binding.title.setText(p.title);
+                binding.price.setText(p.price + " €");
+
                 binding.btnRemove.setVisibility(View.GONE);
+                binding.quantityControl.setVisibility(View.GONE);
+
                 if (listener != null) {
                     itemView.setOnClickListener(v -> listener.onClick(p));
                 }
+
             } else {
-                binding.btnRemove.setVisibility(View.VISIBLE);
+                // -------------------
+                // MODO CARRITO
+                // -------------------
+                CartItem item = (CartItem) obj;
+                binding.title.setText(item.product.title);
+                binding.price.setText(item.getTotalPrice() + " € (" + item.quantity + "x)");
 
-                binding.btnRemove.setOnClickListener(v -> {
-                    int position = getAdapterPosition();
-                    if (position != RecyclerView.NO_POSITION) {
-                        CartManager.removeAt(position);
-                        notifyItemRemoved(position);
+                binding.btnRemove.setVisibility(View.GONE);
+                binding.quantityControl.setVisibility(View.VISIBLE);
+                binding.textQuantity.setText(String.valueOf(item.quantity));
 
-                        // 🔥 NOTIFICAR AL CARRITO PARA QUE ACTUALICE EL TOTAL
-                        if (cartListener != null) cartListener.onCartUpdated();
-                    }
+                binding.btnIncrease.setOnClickListener(v -> {
+                    CartManager.changeQuantity(getAdapterPosition(), 1);
+                    notifyItemChanged(getAdapterPosition());
+                    if (cartListener != null) cartListener.onCartUpdated();
+                });
+
+                binding.btnDecrease.setOnClickListener(v -> {
+                    CartManager.changeQuantity(getAdapterPosition(), -1);
+                    notifyDataSetChanged();
+                    if (cartListener != null) cartListener.onCartUpdated();
                 });
 
                 itemView.setOnClickListener(null);
@@ -81,7 +100,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
-        holder.bind(items.get(position));
+        holder.bind(items.get(position)); // 👈 ahora bind hace todo
     }
 
     @Override
@@ -89,3 +108,4 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         return items.size();
     }
 }
+
