@@ -12,6 +12,7 @@ public class CartItem {
     }
 
     public double getTotalPrice() {
-        return product.price * quantity;
+        double total = product.price * quantity;
+        return Math.round(total * 100.0) / 100.0;
     }
 }

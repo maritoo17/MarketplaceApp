@@ -44,7 +44,7 @@ public class CartManager {
         for (CartItem item : cart) {
             sum += item.getTotalPrice();
         }
-        return sum;
+        return Math.round(sum * 100.0) / 100.0;
     }
 }
 

@@ -68,7 +68,8 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
                 // -------------------
                 CartItem item = (CartItem) obj;
                 binding.title.setText(item.product.title);
-                binding.price.setText(item.getTotalPrice() + " € (" + item.quantity + "x)");
+                String priceFormatted = String.format("%.2f", item.getTotalPrice());
+                binding.price.setText(priceFormatted + " € (" + item.quantity + "x)");
 
                 binding.btnRemove.setVisibility(View.GONE);
                 binding.quantityControl.setVisibility(View.VISIBLE);
