@@ -16,6 +16,17 @@
         android:id="@+id/logout"
         android:text="Cerrar sesión"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/blue_700"
+        android:textColor="@android:color/white" />
+
+    <Button
+        android:id="@+id/resetPassword"
+        android:text="Cambiar contraseña"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@color/blue_700"
+        android:textColor="@android:color/white" />
 
 </LinearLayout>

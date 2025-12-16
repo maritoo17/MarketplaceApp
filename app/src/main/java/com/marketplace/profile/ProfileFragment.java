@@ -2,6 +2,8 @@ package com.marketplace.profile;
 
 import android.os.Bundle;
 import android.view.*;
+import android.widget.Toast;
+
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
@@ -25,6 +27,18 @@ public class ProfileFragment extends Fragment {
             FirebaseAuth.getInstance().signOut();
             Navigation.findNavController(v).navigate(R.id.action_profileFragment_to_loginFragment);
         });
+        binding.resetPassword.setOnClickListener(v -> {
+            String email = FirebaseAuth.getInstance().getCurrentUser().getEmail();
+
+            FirebaseAuth.getInstance().sendPasswordResetEmail(email)
+                    .addOnSuccessListener(unused ->
+                            Toast.makeText(getContext(), "Correo de recuperación enviado a " + email, Toast.LENGTH_LONG).show()
+                    )
+                    .addOnFailureListener(e ->
+                            Toast.makeText(getContext(), "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                    );
+        });
+
 
         return binding.getRoot();
     }
