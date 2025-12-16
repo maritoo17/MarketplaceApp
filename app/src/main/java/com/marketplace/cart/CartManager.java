@@ -19,12 +19,6 @@ public class CartManager {
         cart.add(new CartItem(p, quantity));
     }
 
-    public static void removeAt(int index) {
-        if (index >= 0 && index < cart.size()) {
-            cart.remove(index);
-        }
-    }
-
     public static void changeQuantity(int index, int delta) {
         if (index >= 0 && index < cart.size()) {
             CartItem item = cart.get(index);

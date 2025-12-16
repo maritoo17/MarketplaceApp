@@ -15,7 +15,7 @@ import java.util.List;
 
 public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHolder> {
 
-    private final List<?> items; // <-- CORREGIDO
+    private final List<?> items;
     private final OnProductClickListener listener;
     private final boolean isCart;
     private final OnCartChangedListener cartListener;
@@ -101,7 +101,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
 
     @Override
     public void onBindViewHolder(ViewHolder holder, int position) {
-        holder.bind(items.get(position)); // 👈 ahora bind hace todo
+        holder.bind(items.get(position));
     }
 
     @Override

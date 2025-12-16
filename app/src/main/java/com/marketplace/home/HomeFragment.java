@@ -41,11 +41,10 @@ public class HomeFragment extends Fragment {
                             .navigate(R.id.action_homeFragment_to_productDetailFragment, args);
 
                 },
-                false,   // NO es carrito
-                null     // No necesitamos callback aquí
+                false,
+                null
         );
 
-        // 🚨 SIN ESTO, EL RECYCLERVIEW NO MUESTRA NADA
         binding.recyclerProducts.setLayoutManager(
                 new LinearLayoutManager(getContext())
         );
@@ -56,6 +55,12 @@ public class HomeFragment extends Fragment {
                 Navigation.findNavController(binding.getRoot())
                         .navigate(R.id.action_homeFragment_to_cartFragment)
         );
+
+        binding.btnProfile.setOnClickListener(v ->
+                Navigation.findNavController(binding.getRoot())
+                        .navigate(R.id.action_homeFragment_to_profileFragment)
+        );
+
 
         loadProducts();
         return binding.getRoot();

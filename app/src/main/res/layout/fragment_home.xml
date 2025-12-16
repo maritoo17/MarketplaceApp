@@ -35,6 +35,21 @@
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnProfile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="16dp"
+        android:contentDescription="Perfil"
+        android:src="@drawable/ic_user"
+        app:backgroundTint="@color/blue_500"
+        app:elevation="6dp"
+        app:maxImageSize="40dp"
+    app:useCompatPadding="false" />
+
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/btnCart"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -46,3 +61,4 @@
         app:backgroundTint="@color/blue_500" />
 
 </RelativeLayout>
+
