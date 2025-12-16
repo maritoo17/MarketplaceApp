@@ -4,11 +4,14 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 
 import com.marketplace.databinding.FragmentCartBinding;
 import com.marketplace.home.ProductAdapter;
+import com.stripe.android.model.PaymentMethodCreateParams;
+import com.stripe.android.view.CardInputWidget;
 
 public class CartFragment extends Fragment {
 
@@ -37,7 +40,37 @@ public class CartFragment extends Fragment {
 
         updateTotal();
 
+        // 🔹 Vaciar carrito
         binding.btnClearCart.setOnClickListener(v -> {
+            CartManager.clear();
+            adapter.notifyDataSetChanged();
+            updateTotal();
+        });
+
+        // 🔹 Pagar con Stripe (SIMULADO)
+        binding.btnPay.setOnClickListener(v -> {
+
+            if (CartManager.cart.isEmpty()) {
+                Toast.makeText(getContext(), "El carrito está vacío", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            CardInputWidget cardInputWidget = binding.cardInputWidget;
+            PaymentMethodCreateParams params = cardInputWidget.getPaymentMethodCreateParams();
+
+            if (params == null) {
+                Toast.makeText(getContext(), "Datos de tarjeta inválidos", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // ✅ SIMULACIÓN DE PAGO CORRECTO
+            Toast.makeText(
+                    getContext(),
+                    "Pago realizado correctamente (TEST)",
+                    Toast.LENGTH_LONG
+            ).show();
+
+            // Limpiar carrito tras el pago
             CartManager.clear();
             adapter.notifyDataSetChanged();
             updateTotal();

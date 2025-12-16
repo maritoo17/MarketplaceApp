@@ -45,4 +45,7 @@ dependencies {
     // Lifecycle
     implementation "androidx.lifecycle:lifecycle-livedata-core:2.6.2"
     implementation "androidx.lifecycle:lifecycle-viewmodel:2.6.2"
+
+    implementation "com.stripe:stripe-android:21.4.0"
+
 }
