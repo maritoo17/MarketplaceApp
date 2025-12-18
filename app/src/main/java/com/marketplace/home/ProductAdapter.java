@@ -6,10 +6,13 @@ import android.view.ViewGroup;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.marketplace.cart.CartItem;
 import com.marketplace.cart.CartManager;
 import com.marketplace.data.Product;
 import com.marketplace.databinding.ItemProductBinding;
+
+import com.marketplace.R;
 
 import java.util.List;
 
@@ -47,26 +50,37 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         }
 
         public void bind(Object obj) {
+
             if (!isCart) {
-                // -------------------
+                // ===================
                 // MODO PRODUCTO (TIENDA)
-                // -------------------
+                // ===================
                 Product p = (Product) obj;
+
                 binding.title.setText(p.title);
                 binding.price.setText(p.price + " €");
 
                 binding.btnRemove.setVisibility(View.GONE);
                 binding.quantityControl.setVisibility(View.GONE);
 
+                // 🖼️ Cargar imagen del producto
+                Glide.with(binding.productImage.getContext())
+                        .load(p.imageUrl)
+                        .placeholder(R.drawable.placeholder)
+                        .error(R.drawable.placeholder)
+                        .centerCrop()
+                        .into(binding.productImage);
+
                 if (listener != null) {
                     itemView.setOnClickListener(v -> listener.onClick(p));
                 }
 
             } else {
-                // -------------------
+                // ===================
                 // MODO CARRITO
-                // -------------------
+                // ===================
                 CartItem item = (CartItem) obj;
+
                 binding.title.setText(item.product.title);
                 String priceFormatted = String.format("%.2f", item.getTotalPrice());
                 binding.price.setText(priceFormatted + " € (" + item.quantity + "x)");
@@ -74,6 +88,9 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
                 binding.btnRemove.setVisibility(View.GONE);
                 binding.quantityControl.setVisibility(View.VISIBLE);
                 binding.textQuantity.setText(String.valueOf(item.quantity));
+
+                // ❌ En carrito no mostramos imagen
+                binding.productImage.setVisibility(View.GONE);
 
                 binding.btnIncrease.setOnClickListener(v -> {
                     CartManager.changeQuantity(getAdapterPosition(), 1);
@@ -109,4 +126,3 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ViewHold
         return items.size();
     }
 }
-
