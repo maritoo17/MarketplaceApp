@@ -21,6 +21,8 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 public class OrdersFragment extends Fragment {
 
     private FragmentOrdersBinding binding;
@@ -45,13 +47,20 @@ public class OrdersFragment extends Fragment {
 
         executor.execute(() -> {
 
-            AppDatabase db = Room.databaseBuilder(requireContext(), AppDatabase.class, "market-db")
+            String userId = FirebaseAuth.getInstance()
+                    .getCurrentUser()
+                    .getUid();
+
+            AppDatabase db = Room.databaseBuilder(requireContext(),
+                            AppDatabase.class, "market-db")
                     .fallbackToDestructiveMigration()
                     .build();
 
-            List<Order> orders = db.orderDao().getOrders();
+            List<Order> orders = db.orderDao().getOrdersByUser(userId);
 
-            ui.post(() -> binding.recyclerOrders.setAdapter(new OrdersAdapter(orders)));
+            ui.post(() ->
+                    binding.recyclerOrders.setAdapter(new OrdersAdapter(orders))
+            );
         });
     }
 }

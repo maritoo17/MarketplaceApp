@@ -9,9 +9,10 @@ import java.util.List;
 @Dao
 public interface OrderDao {
 
-    @Query("SELECT * FROM `Order` ORDER BY date DESC")
-    List<Order> getOrders();
+    @Query("SELECT * FROM `Order` WHERE userId = :userId ORDER BY date DESC")
+    List<Order> getOrdersByUser(String userId);
 
     @Insert
     void insertOrder(Order order);
 }
+

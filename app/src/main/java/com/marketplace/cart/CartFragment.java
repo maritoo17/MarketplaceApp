@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.fragment.app.Fragment;
 import androidx.room.Room;
 
+import com.google.firebase.auth.FirebaseAuth;
 import com.marketplace.data.AppDatabase;
 import com.marketplace.data.Order;
 import com.marketplace.databinding.FragmentCartBinding;
@@ -46,7 +47,7 @@ public class CartFragment extends Fragment {
             updateTotal();
         });
 
-        // 🔹 Pagar (Stripe simulado)
+        // 🔹 Pagar (Stripe SIMULADO)
         binding.btnPay.setOnClickListener(v -> {
 
             if (CartManager.cart.isEmpty()) {
@@ -62,9 +63,10 @@ public class CartFragment extends Fragment {
                 return;
             }
 
-            // ✅ Pago correcto (SIMULADO)
+            // ✅ Pago correcto (simulado)
             Toast.makeText(getContext(), "Pago realizado correctamente", Toast.LENGTH_SHORT).show();
 
+            // 🔹 Construir lista de productos
             StringBuilder productsBuilder = new StringBuilder();
             for (int i = 0; i < CartManager.cart.size(); i++) {
                 CartItem item = CartManager.cart.get(i);
@@ -80,14 +82,20 @@ public class CartFragment extends Fragment {
 
             String products = productsBuilder.toString();
 
-            // 🔹 Crear pedido
+            // 🔹 Obtener usuario actual
+            String userId = FirebaseAuth.getInstance()
+                    .getCurrentUser()
+                    .getUid();
+
+            // 🔹 Crear pedido asociado al usuario
             Order order = new Order(
+                    userId,
                     products,
                     CartManager.total(),
                     System.currentTimeMillis()
             );
 
-            // 🔹 Guardar pedido en Room
+            // 🔹 Guardar pedido en Room (background thread)
             Executors.newSingleThreadExecutor().execute(() -> {
 
                 AppDatabase db = Room.databaseBuilder(

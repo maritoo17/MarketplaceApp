@@ -27,14 +27,29 @@ public class RegisterFragment extends Fragment {
     }
 
     private void registerUser() {
-        String email = binding.email.getText().toString();
-        String pass = binding.password.getText().toString();
+        String email = binding.email.getText().toString().trim();
+        String pass = binding.password.getText().toString().trim();
+
+        if (email.isEmpty() || pass.isEmpty()) {
+            Toast.makeText(getContext(), "Completa todos los campos", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            binding.email.setError("Email inválido");
+            return;
+        }
+
+        if (pass.length() < 6) {
+            binding.password.setError("La contraseña debe tener al menos 6 caracteres");
+            return;
+        }
 
         auth.createUserWithEmailAndPassword(email, pass)
                 .addOnSuccessListener(result ->
                         Navigation.findNavController(binding.getRoot())
                                 .navigate(R.id.action_registerFragment_to_homeFragment))
                 .addOnFailureListener(e ->
-                        Toast.makeText(getContext(), "Error al registrar", Toast.LENGTH_SHORT).show());
+                        Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_LONG).show());
     }
 }

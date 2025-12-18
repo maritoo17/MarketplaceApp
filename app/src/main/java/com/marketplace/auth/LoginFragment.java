@@ -6,10 +6,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
+import androidx.navigation.fragment.NavHostFragment;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.marketplace.R;
@@ -21,27 +20,44 @@ public class LoginFragment extends Fragment {
     private FirebaseAuth auth;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+
         binding = FragmentLoginBinding.inflate(inflater, container, false);
         auth = FirebaseAuth.getInstance();
 
+        // 🔹 Login
         binding.btnLogin.setOnClickListener(v -> loginUser());
+
+        // 🔹 Ir a registro (esto está bien así)
         binding.goToRegister.setOnClickListener(v ->
-                Navigation.findNavController(v).navigate(R.id.action_loginFragment_to_registerFragment)
+                Navigation.findNavController(v)
+                        .navigate(R.id.action_loginFragment_to_registerFragment)
         );
 
         return binding.getRoot();
     }
 
     private void loginUser() {
-        String email = binding.email.getText().toString();
-        String pass = binding.password.getText().toString();
+        String email = binding.email.getText().toString().trim();
+        String pass = binding.password.getText().toString().trim();
+
+        if (email.isEmpty() || pass.isEmpty()) {
+            Toast.makeText(getContext(),
+                    "Completa todos los campos",
+                    Toast.LENGTH_SHORT).show();
+            return;
+        }
 
         auth.signInWithEmailAndPassword(email, pass)
                 .addOnSuccessListener(authResult ->
-                        Navigation.findNavController(binding.getRoot())
-                                .navigate(R.id.action_loginFragment_to_homeFragment))
+                        NavHostFragment.findNavController(this)
+                                .navigate(R.id.action_loginFragment_to_homeFragment)
+                )
                 .addOnFailureListener(e ->
-                        Toast.makeText(getContext(), "Error al iniciar sesión", Toast.LENGTH_SHORT).show());
+                        Toast.makeText(getContext(),
+                                "Error al iniciar sesión",
+                                Toast.LENGTH_SHORT).show()
+                );
     }
 }
