@@ -73,235 +73,229 @@ public class HomeFragment extends Fragment {
         products.add(new Product(
                 "Portátil Lenovo IdeaPad 15",
                 549.99,
-                "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1086/10864240/1519-lenovo-ideapad-slim-3-15irh8-intel-core-i5-13420h-16gb-512gb-ssd-156-comprar.jpg"
         ));
 
         products.add(new Product(
                 "Ratón inalámbrico Logitech M185",
                 14.99,
-                "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/5/52510/1188-logitech-wireless-mouse-m185-gris-comprar.jpg"
         ));
 
         products.add(new Product(
                 "Teclado mecánico RGB Mars Gaming",
                 39.95,
-                "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1085/10857815/1748-mars-gaming-mkminipro-teclado-mecanico-60-rgb-hot-swap-switch-marron-espanol-negro.jpg"
         ));
 
         products.add(new Product(
                 "Monitor Samsung 24'' Full HD",
                 129.90,
-                "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04"
+                "https://img.pccomponentes.com/articles/1085/10856495/1209-samsung-s24d302gau-24-led-ips-fullhd-100hz-9d4f4460-a40e-4854-ad45-002ec93fc8ca.jpg"
         ));
 
         products.add(new Product(
                 "Altavoces Logitech Z200",
                 29.99,
-                "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/6/60857/logitech-z150-multimedia-speakers.jpg"
         ));
 
         products.add(new Product(
                 "Auriculares Bluetooth Sony WH-CH510",
                 39.0,
-                "https://images.unsplash.com/photo-1519677100203-a0e668c92439?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1066/10668558/1995-sony-wh-ch520-auriculares-bluetooth-negros.jpg"
         ));
 
         products.add(new Product(
                 "Smartphone Xiaomi Redmi Note 12",
                 199.99,
-                "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1068/10680038/1532-xiaomi-redmi-note-12-4-128gb-azul-libre.jpg"
         ));
 
         products.add(new Product(
                 "Cargador USB-C 25W Samsung",
                 19.99,
-                "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/38/384983/199-samsung-cargador-usb-c-25w-negro.jpg"
         ));
 
         products.add(new Product(
                 "Funda para móvil iPhone 12",
                 12.99,
-                "https://images.unsplash.com/photo-1603899122634-f086ca5f5d8e?auto=format&fit=crop&w=800&q=80"
+                "https://thumb.pccomponentes.com/w-530-530/articles/32/328681/1823-uag-outback-funda-negra-para-iphone-12-pro-max.jpg"
         ));
 
         products.add(new Product(
                 "Cámara deportiva GoPro HERO 9",
                 289.0,
-                "https://images.unsplash.com/photo-1508898578281-774ac4893c0c?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1093/10938632/148-camara-digital-compacta-gopro-chdhf-131-eu-12-mp-2x-zoom-digital-sensor-cmos-4k-ultra-hd-wifi-gps-estabilizador-0ef0baa5-c93a-4ab2-ada2-5dcf561fe3ee.jpg"
         ));
 
         products.add(new Product(
                 "Smartwatch Amazfit Bip U Pro",
                 49.99,
-                "https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1087/10874524/1793-amazfit-bip-6-reloj-smartwatch-197-2000-nits-mapas-offline-140-deportes-negro-85e0e99e-b484-46d7-b017-0a3d649746c4.jpg"
         ));
 
         products.add(new Product(
                 "Memoria USB 64GB Kingston",
                 8.99,
-                "https://images.unsplash.com/photo-1618331835717-801e976710b2?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/32/324399/1766-kingston-data-traveler-exodia-64gb-usb-32.jpg"
         ));
 
         products.add(new Product(
                 "Disco SSD 500GB Crucial",
                 39.99,
-                "https://images.unsplash.com/photo-1587202372775-e229f172b9d3?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1096/10965757/1245-disco-duro-crucial-bx500-ct240bx500ssd1t-240-gb-ssd-25-540-mb-s-seguridad-aes.jpg"
         ));
 
         products.add(new Product(
                 "Tarjeta microSD 128GB SanDisk",
                 17.90,
-                "https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1063/10633088/143-sandisk-ultra-microsdxc-128gb-uhs-i-a1-clase-10-con-adaptador.jpg"
         ));
 
         products.add(new Product(
                 "Televisor LG 43'' 4K Ultra HD",
                 349.0,
-                "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1095/10955998/1398-lg-led-43ua7lbaeu-43-4k-ultra-hd-smart-tv-webos-airplay2-hdr-hdmi-21-sin-marco.jpg"
         ));
 
         products.add(new Product(
                 "Tablet Samsung Galaxy Tab A8",
                 189.0,
-                "https://images.unsplash.com/photo-1542751110-97427bbecf20?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1063/10638253/184-samsung-galaxy-tab-a8-105-32gb-wifi-gris-version-importada-eu.jpg"
         ));
 
         products.add(new Product(
                 "Cámara Canon EOS 2000D",
                 459.0,
-                "https://images.unsplash.com/photo-1519183071298-a2962eadcdb2?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/17/176512/02.jpg"
         ));
 
         products.add(new Product(
                 "Impresora HP DeskJet 2720e",
                 54.99,
-                "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1082/10827517/1841-hp-deskjet-2820e-multifuncion-color-wifi-blanca-3-meses-instant-ink-hp-1000-raton-usb-negro.jpg"
         ));
 
         products.add(new Product(
                 "Cascos gaming HyperX Cloud II",
                 79.99,
-                "https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1079/10792575/1200-hyperx-cloud-stinger-2-core-auriculares-gaming-playstation-blancos.jpg"
         ));
 
         products.add(new Product(
                 "Silla gaming Drift DR75",
                 139.0,
-                "https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1077/10773021/1942-drift-dr35-silla-gaming-negro-azul.jpg"
         ));
 
         products.add(new Product(
                 "Colchón viscoelástico 135x190",
                 179.99,
-                "https://images.unsplash.com/photo-1582582621959-48d27397dc69?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1094/10942496/1983-colchon-viscoelastico-multicapa-flow-purevital-1900-firmeza-alta-21-cm-doble-cara-dualsystem-viscomfort-90x190-cm.jpg"
         ));
 
         products.add(new Product(
                 "Zapatos deportivos Nike Air Max",
                 119.99,
-                "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+                "https://img01.ztat.net/article/spp-media-p1/f6e89b89c83a407eab6694614f5abb70/fe7a3c1ac5b044a6adbb10d99e4c0a06.jpg?imwidth=1800"
         ));
 
         products.add(new Product(
                 "Camiseta deportiva Adidas",
                 24.99,
-                "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80"
+                "https://img01.ztat.net/article/spp-media-p1/a8a094a3ef6d43c792c5b83a4626a9f8/7e7248de29004d7a888eedd84a953694.jpg?imwidth=1800&filter=packshot"
         ));
 
         products.add(new Product(
                 "Pantalón vaquero Levi’s 511",
                 69.99,
-                "https://images.unsplash.com/photo-1514996937319-344454492b37?auto=format&fit=crop&w=800&q=80"
+                "https://img01.ztat.net/article/spp-media-p1/51d64dc957e14c73bc6aca67cf9b6e16/d15de008495f4f7887711fd15184150d.jpg?imwidth=1800&filter=packshot"
         ));
 
         products.add(new Product(
                 "Chaqueta impermeable Columbia",
                 89.99,
-                "https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=800&q=80"
+                "https://img01.ztat.net/article/spp-media-p1/b7ff09c449ad46ad970fc4e52bea6346/56b1c2a7a0d54977a1d3fd65887b9137.jpg?imwidth=1800&filter=packshot"
         ));
 
         products.add(new Product(
                 "Perfume Invictus Paco Rabanne 100ml",
                 64.50,
-                "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80"
+                "https://media.douglas.es/medias/zAkLA11153168-0-global.jpg?context=bWFzdGVyfGltYWdlc3wxNTE1MTh8aW1hZ2UvanBlZ3xhRGRqTDJoak1TODJNemN5TkRnMU9ETTNOakl5TWk5NlFXdE1RVEV4TVRVek1UWTRYekJmWjJ4dlltRnNMbXB3Wnd8ZjQ3MTQ5NjkyMWJiNjJjN2RkNjFhNDI2M2Q0M2JjMDBmYzc1YTgwNDU0NDMwNjFkZGE5YTI0YTFjZDJhOTc0Mw&grid=true&imPolicy=grayScaled&imdensity=1&imwidth=775"
         ));
 
         products.add(new Product(
                 "Crema hidratante Nivea Soft 200ml",
                 4.99,
-                "https://images.unsplash.com/photo-1585232351009-aa87416fca90?auto=format&fit=crop&w=800&q=80"
+                "https://cdn2.primor.eu/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/4/0/4005808515615_9360.jpg"
         ));
 
         products.add(new Product(
                 "Gafas de sol Ray-Ban Aviator",
                 119.0,
-                "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80"
+                "https://optica-optima.com/30552-thickbox_default/ray-ban-aviator-large-metal-rb3025-181.jpg"
         ));
 
         products.add(new Product(
                 "Mochila antirrobo para portátil",
                 29.95,
-                "https://images.unsplash.com/photo-1514474959185-1472d4f3f58d?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1019/10190823/1149-subblim-secure-v2-ap-antitheft-backpack-mochila-antirrobo-negra-gris-para-portatiles-hasta-156.jpg"
         ));
 
         products.add(new Product(
                 "Freidora de aire Xiaomi 3.5L",
                 79.99,
-                "https://images.unsplash.com/photo-1622483852841-3a3c9b7b3d8e?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1085/10854531/1364-xiaomi-smart-air-fryer-freidora-de-aire-45l-blanca-review.jpg"
         ));
 
         products.add(new Product(
                 "Robot aspirador Roomba 692",
                 179.0,
-                "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1087/10873758/1360-irobot-roomba-105-combo-robot-aspirador-y-friegasuelos-7000pa-blanco-1597f0dd-f2a5-4fea-9d0d-110776a0e4a9.jpg"
         ));
 
         products.add(new Product(
                 "Cafetera Dolce Gusto Mini Me",
                 49.99,
-                "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1082/10828234/1470-krups-mini-me-cafetera-dolce-gusto-gris-foto.jpg"
         ));
 
         products.add(new Product(
                 "Plancha de pelo Remington",
                 32.99,
-                "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/17/174623/61y9edjutpl-sl1500.jpg"
         ));
 
         products.add(new Product(
                 "Secador profesional Babyliss",
                 38.0,
-                "https://images.unsplash.com/photo-1617897903246-719242758050?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/32/326716/154-babyliss-shine-pro-2200-secador-de-pelo-2200w.jpg"
         ));
 
         products.add(new Product(
                 "Lámpara LED de escritorio",
                 14.99,
-                "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80"
-        ));
-
-        products.add(new Product(
-                "Juego de sábanas 150x200 cm",
-                22.99,
-                "https://images.unsplash.com/photo-1582582621959-48d27397dc69?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1087/10877378/1864-xiaomi-desk-lamp-lite-lampara-de-escritorio-3900k-75w-blanca.jpg"
         ));
 
         products.add(new Product(
                 "Colonia para mujer Nina Ricci 80ml",
                 49.0,
-                "https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=80"
+                "https://cdn2.primor.eu/media/catalog/product/cache/207e23213cf636ccdef205098cf3c8a3/4/A/4AF01723_1_6439.jpg"
         ));
 
         products.add(new Product(
                 "Reloj analógico Casio Classic",
                 19.99,
-                "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+                "https://img01.ztat.net/article/spp-media-p1/9cee92484827356483e650a966521695/6e3cd9f9cd5b4e2c8534b3668bd1071e.jpg?imwidth=1800&filter=packshot"
         ));
 
         products.add(new Product(
                 "Batería portátil 20,000 mAh",
                 24.99,
-                "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
+                "https://img.pccomponentes.com/articles/1085/10859414/161-anker-powerbank-20000-mah-30w-negra.jpg"
         ));
 
 
