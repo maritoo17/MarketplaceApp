@@ -29,10 +29,16 @@ public class LoginFragment extends Fragment {
         // 🔹 Login
         binding.btnLogin.setOnClickListener(v -> loginUser());
 
-        // 🔹 Ir a registro (esto está bien así)
+        // 🔹 Ir a registro
         binding.goToRegister.setOnClickListener(v ->
                 Navigation.findNavController(v)
                         .navigate(R.id.action_loginFragment_to_registerFragment)
+        );
+
+        // 🔹 Olvidó contraseña
+        binding.tvForgotPassword.setOnClickListener(v ->
+                NavHostFragment.findNavController(this)
+                        .navigate(R.id.action_loginFragment_to_forgotPasswordFragment)
         );
 
         return binding.getRoot();
