@@ -5,13 +5,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.marketplace.R;
 import com.marketplace.data.Product;
 import com.marketplace.databinding.FragmentHomeBinding;
-import com.marketplace.R;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,7 @@ public class HomeFragment extends Fragment {
 
     private FragmentHomeBinding binding;
     private ProductAdapter adapter;
+
     private List<Product> products = new ArrayList<>();
     private List<Product> productsShown = new ArrayList<>();
 
@@ -29,17 +31,18 @@ public class HomeFragment extends Fragment {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
 
+        // =====================
+        // ADAPTER
+        // =====================
         adapter = new ProductAdapter(
                 productsShown,
                 product -> {
-
                     Bundle args = new Bundle();
                     args.putString("product_title", product.title);
                     args.putDouble("product_price", product.price);
 
                     Navigation.findNavController(binding.getRoot())
                             .navigate(R.id.action_homeFragment_to_productDetailFragment, args);
-
                 },
                 false,
                 null
@@ -48,9 +51,28 @@ public class HomeFragment extends Fragment {
         binding.recyclerProducts.setLayoutManager(
                 new LinearLayoutManager(getContext())
         );
-
         binding.recyclerProducts.setAdapter(adapter);
 
+        // =====================
+        // BUSCADOR 🔍
+        // =====================
+        binding.searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                adapter.filter(query);
+                return false;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                adapter.filter(newText);
+                return false;
+            }
+        });
+
+        // =====================
+        // BOTONES
+        // =====================
         binding.btnCart.setOnClickListener(v ->
                 Navigation.findNavController(binding.getRoot())
                         .navigate(R.id.action_homeFragment_to_cartFragment)
@@ -61,10 +83,17 @@ public class HomeFragment extends Fragment {
                         .navigate(R.id.action_homeFragment_to_profileFragment)
         );
 
-
+        // =====================
+        // CARGA DE PRODUCTOS
+        // =====================
         loadProducts();
+
         return binding.getRoot();
     }
+
+    // =====================
+    // DATOS
+    // =====================
 
     private void loadProducts() {
 
@@ -301,6 +330,6 @@ public class HomeFragment extends Fragment {
 
         productsShown.clear();
         productsShown.addAll(products);
-        adapter.notifyDataSetChanged();
+        adapter.setStoreItems(products);
     }
 }
